@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silhouette: Last Hope Moon — WebGL</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #060a10;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #unity-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #060a10;
+    }
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 20px;
+      text-align: center;
+      background: #060a10;
+      color: #2ae8ff;
+      z-index: 10;
+    }
+    #bar-bg {
+      width: min(360px, 82vw);
+      height: 10px;
+      border: 1px solid #2ae8ff;
+      border-radius: 6px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    #bar-fill {
+      width: 0%;
+      height: 100%;
+      background: #2ae8ff;
+      transition: width 0.15s ease;
+    }
+    #sub-text {
+      color: #93abc0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <div id="loading-text">Preparando Silhouette: Last Hope Moon...</div>
+    <div id="bar-bg"><div id="bar-fill"></div></div>
+    <div id="sub-text">La primera carga puede tardar unos segundos según tu conexión</div>
+  </div>
+
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+  <script src="Build/web-silhouette.loader.js"></script>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const loadingScreen = document.querySelector("#loading");
+    const barFill = document.querySelector("#bar-fill");
+    const loadingText = document.querySelector("#loading-text");
+    const subText = document.querySelector("#sub-text");
+
+    async function iniciarJuego() {
+      try {
+        const manifestRes = await fetch("Build/parts.json");
+        if (!manifestRes.ok) throw new Error("No se encontró Build/parts.json");
+        const partUrls = await manifestRes.json();
+
+        const blobs = [];
+        for (let i = 0; i < partUrls.length; i++) {
+          loadingText.textContent = `Descargando datos del juego (${i + 1}/${partUrls.length})...`;
+          const res = await fetch(partUrls[i]);
+          if (!res.ok) throw new Error(`Error al descargar ${partUrls[i]} (HTTP ${res.status})`);
+          blobs.push(await res.blob());
+
+          const pct = Math.round(((i + 1) / partUrls.length) * 75);
+          barFill.style.width = pct + "%";
+        }
+
+        loadingText.textContent = "Ensamblando motor Unity...";
+        const fullDataBlob = new Blob(blobs, { type: "application/octet-stream" });
+        const dataBlobUrl = URL.createObjectURL(fullDataBlob);
+
+        await createUnityInstance(canvas, {
+          dataUrl: dataBlobUrl,
+          frameworkUrl: "Build/web-silhouette.framework.js",
+          codeUrl: "Build/web-silhouette.wasm",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: "Yamil Dylan Luna Quispe",
+          productName: "Silhouette: Last Hope Moon",
+          productVersion: "1.0",
+          cacheControl: function () {
+            return "no-store";
+          },
+        }, (progress) => {
+          const pct = Math.round(75 + progress * 25);
+          barFill.style.width = pct + "%";
+          loadingText.textContent = `Iniciando Silhouette: Last Hope Moon... ${pct}%`;
+        });
+
+        URL.revokeObjectURL(dataBlobUrl);
+        loadingScreen.style.display = "none";
+      } catch (err) {
+        loadingText.textContent = "Error al cargar el juego WebGL";
+        subText.textContent = err.message || String(err);
+        console.error(err);
+      }
+    }
+
+    iniciarJuego();
+  </script>
+</body>
+</html>
