@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Silhouette: Last Hope Moon — Videojuego 3D de supervivencia, exploración y combate contrarreloj desarrollado en Unity 6 por Yamil Dylan Luna Quispe." />
+  <title>Silhouette: Last Hope Moon | Sitio Oficial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#inicio" class="logo">SILHOUETTE <span>// LAST HOPE MOON</span></a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#jugar">Jugar WebGL</a>
+        <a href="#trailer">Tráiler</a>
+        <a href="#sinopsis">Historia</a>
+        <a href="#reglas">Misión y Reglas</a>
+        <a href="#amenazas">Amenazas</a>
+        <a href="#controles">Controles</a>
+        <a href="#descargar">Descargar</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / PORTADA -->
+  <section id="inicio" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="badge">UNITY 6 • URP • SUPERVIVENCIA 3D CONTRARRELOJ</span>
+      <h1>SILHOUETTE:<br><span>LAST HOPE MOON</span></h1>
+      <p class="hero-lead">
+        Un apagón total ha condenado al <strong>Distrito Umbral</strong> a una noche perpetua bajo tormenta eléctrica.
+        Dispones de <strong>5 minutos</strong> para recuperar los tres suministros esenciales, sobrevivir a patrullas
+        autónomas y criaturas hostiles, y alcanzar la zona de evacuación antes de que tu luz se extinga para siempre.
+      </p>
+      <div class="hero-buttons">
+        <a href="#jugar" class="btn btn-primary">▶ Jugar en Navegador (WebGL)</a>
+        <a href="#descargar" class="btn btn-outline">⬇ Descargar para Windows</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>05:00</strong><span>Tiempo límite</span></div>
+        <div class="stat-pill"><strong>3 Objetos</strong><span>Recolección crítica</span></div>
+        <div class="stat-pill"><strong>1.ª / 3.ª</strong><span>Cámara híbrida dinámica</span></div>
+        <div class="stat-pill"><strong>WebGL + PC</strong><span>Multiplataforma</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPRODUCTOR WEBGL -->
+  <section id="jugar" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">EXPERIENCIA INTERACTIVA</span>
+        <h2>JUGAR EN LÍNEA <span>(WEBGL)</span></h2>
+        <p>Inicia la misión directamente desde tu navegador. Recomendamos activar pantalla completa para una inmersión total.</p>
+      </div>
+
+      <div class="webgl-wrapper" id="webglContainer">
+        <div class="webgl-cover" id="webglCover">
+          <span class="badge">LISTO PARA DESPLIEGUE EN NAVEGADOR</span>
+          <h3>Entra al Distrito Umbral</h3>
+          <button id="btnLaunchWebGL" class="btn btn-primary btn-lg">▶ INICIAR SILHOUETTE (WEBGL)</button>
+          <p class="webgl-note">
+            Consejo: haz clic dentro de la pantalla para capturar el puntero, usa la <strong>Rueda del Ratón</strong> para cambiar de vista y pulsa <strong>P</strong> para pausar.
+          </p>
+        </div>
+
+        <iframe
+          id="webglFrame"
+          data-src="game.html"
+          title="Silhouette: Last Hope Moon - Versión WebGL"
+          allow="fullscreen; autoplay; pointer-lock"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="webgl-toolbar">
+        <span class="status-dot" id="webglStatus">Estado: Esperando inicio del jugador</span>
+        <div class="toolbar-actions">
+          <button id="btnReloadWebGL" class="btn btn-small" disabled>↻ Reiniciar</button>
+          <button id="btnFullscreen" class="btn btn-small btn-primary" disabled>⛶ Pantalla Completa</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRÁILER OFICIAL -->
+  <section id="trailer" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">AVANCE CINEMÁTICO</span>
+        <h2>TRÁILER <span>OFICIAL</span></h2>
+        <p>Descubre la lluvia incesante, los relámpagos, el sigilo bajo la luna llena y el combate en las avenidas en ruinas.</p>
+      </div>
+
+      <div class="video-box">
+        <video controls poster="assets/MenuCarga.jpg">
+          <source src="assets/trailer.mp4" type="video/mp4" />
+          Tu navegador no soporta la reproducción de video HTML5.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- SINOPSIS Y AMBIENTACIÓN -->
+  <section id="sinopsis" class="section">
+    <div class="container split-layout">
+      <div class="split-text">
+        <span class="eyebrow">SUPERVIVENCIA: RECOLECTA Y ESCAPA</span>
+        <h2>SOBREVIVE AL <span>DISTRITO UMBRAL</span></h2>
+        <p>
+          Rodeado por un océano sombrío y azotado por una tormenta eléctrica que nunca cesa, el <strong>Distrito Umbral</strong>
+          es un laberinto de ladrillo envejecido, farolas parpadeantes y estructuras industriales abandonadas.
+        </p>
+        <p>
+          En la piel de <strong>Silhouette</strong>, deberás administrar cuidadosamente tu estamina, tu salud y la batería de tu
+          linterna mientras alternas al instante entre una cámara táctica en tercera persona y la precisión en primera persona
+          de tu rifle láser.
+        </p>
+        <ul class="feature-bullets">
+          <li><strong>Clima dinámico interactivo:</strong> lluvia con salpicaduras en el pavimento, relámpagos que iluminan la avenida y truenos con retardo realista.</li>
+          <li><strong>Iluminación estratégica:</strong> farolas con parpadeo irregular y un sistema de linterna cuyo desgaste puede definir tu destino.</li>
+          <li><strong>Arsenal energético:</strong> disparo láser rápido por <em>Raycast</em> y Súper Cañón en área tipo reflector para despejar emboscadas.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="assets/MenuCarga.jpg" alt="Ambientación nocturna y amenazas del Distrito Umbral" class="showcase-img zoomable" />
+        <span class="img-caption">Distrito Umbral bajo tormenta eléctrica y luna llena (Unity 6 URP)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMINISTROS Y REGLAS DE VICTORIA / DERROTA -->
+  <section id="reglas" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">OBJETIVO DE LA MISIÓN</span>
+        <h2>SUMINISTROS Y <span>REGLAS DE JUEGO</span></h2>
+        <p>Cada segundo cuenta. Conoce los objetos que debes recuperar y las condiciones exactas que determinan tu escape.</p>
+      </div>
+
+      <div class="split-layout reverse">
+        <div class="split-media">
+          <img src="assets/Victoria.jpg" alt="Estado de misión completada en Silhouette: Last Hope Moon" class="showcase-img zoomable" />
+          <span class="img-caption">Extracción completada — Torre de Control activada</span>
+        </div>
+
+        <div class="rules-stack">
+          <div class="rule-card rule-items">
+            <h3>Los 3 Suministros Obligatorios</h3>
+            <p>
+              Explora los sectores del mapa, recoge tu <strong>Linterna</strong> para abrirte paso en la oscuridad y reúne
+              los tres componentes críticos: <strong>Batería</strong>, <strong>Tarjeta de Acceso</strong> y
+              <strong>Radio de Comunicaciones</strong>.
+            </p>
+          </div>
+
+          <div class="rule-card rule-win">
+            <h3>✓ Condición de Victoria</h3>
+            <p>
+              Recolecta los <strong>3/3 suministros obligatorios</strong> y alcanza físicamente la <strong>Zona de Salida / Torre de Control</strong>
+              (Punto de Evacuación) antes de que el reloj regresivo llegue a <code>00:00</code>.
+            </p>
+          </div>
+
+          <div class="rule-card rule-lose">
+            <h3>✕ Condiciones de Derrota</h3>
+            <ul>
+              <li>Tu barra de <strong>Salud</strong> llega a <strong>0%</strong> tras recibir ataques enemigos.</li>
+              <li>La <strong>batería de tu linterna</strong> se agota por completo dejándote en tinieblas.</li>
+              <li>El <strong>temporizador de 5 minutos</strong> llega a <code>00:00</code> antes de evacuar.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMENAZAS E INTELIGENCIA ARTIFICIAL -->
+  <section id="amenazas" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">SISTEMAS HOSTILES • NAVMESH AI</span>
+        <h2>AMENAZAS EN LA <span>OSCURIDAD</span></h2>
+        <p>Las calles del Distrito Umbral no están vacías. Los enemigos patrullan, detectan tu presencia y persiguen sin descanso.</p>
+      </div>
+
+      <div class="feature-banner">
+        <img src="assets/Derrota.jpg" alt="Escenario de derrota con vigilancia hostil en el Distrito Umbral" class="zoomable" />
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <span class="card-tag">PATRULLA TERRESTRE</span>
+          <h3>Robots de Seguridad</h3>
+          <p>
+            Unidades blindadas controladas mediante <strong>NavMeshAgent</strong> que vigilan las avenidas principales.
+            Al detectarte en su rango de visión, inician persecución directa y aplican ataques cuerpo a cuerpo con cadencia controlada.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag tag-red">VIGILANCIA AÉREA</span>
+          <h3>Drones de Reconocimiento</h3>
+          <p>
+            Centinelas esféricos equipados con focos de rastreo. Cuando su cono de luz se torna <strong>rojo carmesí</strong>,
+            tu posición queda expuesta en plena tormenta, convirtiéndote en blanco inmediato.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag tag-amber">PELIGRO BIOLUMINISCENTE</span>
+          <h3>Criaturas Hostiles y Trampas</h3>
+          <p>
+            Depredadores veloces con marcas luminosas que acechan en los callejones junto a obstáculos industriales activos
+            como turbinas gigantes, brazos mecánicos y torretas de defensa.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROLES -->
+  <section id="controles" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">MANUAL DE OPERACIÓN</span>
+        <h2>CONTROLES <span>DEL JUEGO</span></h2>
+        <p>Sistema de entrada moderno basado en Unity Input System para teclado y ratón.</p>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-item"><kbd>W A S D</kbd><span>Desplazamiento del personaje</span></div>
+        <div class="control-item"><kbd>Shift Izq</kbd><span>Correr / Sprint (consume estamina)</span></div>
+        <div class="control-item"><kbd>Espacio</kbd><span>Saltar obstáculos</span></div>
+        <div class="control-item"><kbd>Mouse</kbd><span>Orientar cámara y apuntar (+)</span></div>
+        <div class="control-item"><kbd>Scroll</kbd><span>Alternar dinámicamente 1.ª / 3.ª persona</span></div>
+        <div class="control-item"><kbd>Clic Izq</kbd><span>Disparo láser a distancia (Raycast)</span></div>
+        <div class="control-item"><kbd>Clic Der</kbd><span>Súper Cañón en área (enfriamiento)</span></div>
+        <div class="control-item"><kbd>E</kbd><span>Interactuar / Recoger linterna y suministros</span></div>
+        <div class="control-item"><kbd>F</kbd><span>Encender o apagar la linterna</span></div>
+        <div class="control-item"><kbd>G</kbd><span>Soltar la linterna equipada</span></div>
+        <div class="control-item"><kbd>C</kbd><span>Guardar o sacar la tarjeta de acceso</span></div>
+        <div class="control-item"><kbd>P / Esc</kbd><span>Pausar partida y ajustar volumen/cámara</span></div>
+        <div class="control-item"><kbd>R</kbd><span>Reiniciar partida en Victoria o Derrota</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESCARGA DEL EJECUTABLE -->
+  <section id="descargar" class="section">
+    <div class="container">
+      <div class="download-card">
+        <div class="download-info">
+          <span class="badge badge-amber">BUILD NATIVA WINDOWS • MÁXIMA FLUIDEZ</span>
+          <h2>DESCARGAR PARA <span>PC WINDOWS</span></h2>
+          <p>
+            Juega la compilación nativa de <strong>Unity 6 (URP)</strong> con iluminación completa en tiempo real,
+            audio envolvente y control directo del ratón sin restricciones de navegador.
+          </p>
+          <ul class="specs-list">
+            <li><strong>Paquete:</strong> <code>SilhouetteLastHopeMoon_Win64.zip</code></li>
+            <li><strong>Sistema Operativo:</strong> Windows 10 / 11 (64 bits)</li>
+            <li><strong>Instrucciones:</strong> Descomprime la carpeta completa y ejecuta <code>SilhouetteLastHopeMoon.exe</code></li>
+          </ul>
+        </div>
+        <div class="download-action">
+          <a
+            href="https://drive.google.com/PON_AQUI_TU_ENLACE_DE_DESCARGA"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-amber btn-lg"
+            id="btnDownloadExe">
+            ⬇ DESCARGAR EJECUTABLE (.ZIP)
+          </a>
+          <small>Gratis • Versión 1.0 • PC Windows 64-bit</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA Y FICHA TÉCNICA -->
+  <section id="galeria" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">DETRÁS DEL PROYECTO</span>
+        <h2>GALERÍA Y <span>FICHA TÉCNICA</span></h2>
+        <p>Haz clic en cualquier imagen para ampliarla.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <img src="assets/MenuInicio.jpg" alt="Menú de Inicio — Silhouette: Last Hope Moon" class="zoomable" />
+        <img src="assets/MenuCarga.jpg" alt="Pantalla de Carga — Distrito Umbral" class="zoomable" />
+        <img src="assets/Victoria.jpg" alt="Pantalla de Victoria — Misión completada" class="zoomable" />
+        <img src="assets/Derrota.jpg" alt="Pantalla de Derrota — Misión fallida" class="zoomable" />
+      </div>
+
+      <div class="tech-strip">
+        <div><strong>Motor Gráfico</strong><span>Unity 6 (URP)</span></div>
+        <div><strong>Control &amp; Física</strong><span>CharacterController + Input System + Raycast</span></div>
+        <div><strong>Inteligencia Artificial</strong><span>NavMeshAgent (Patrulla, Detección y Persecución)</span></div>
+        <div><strong>Interfaz (HUD)</strong><span>Canvas en tiempo real (Salud, Estamina, Batería, 0/3, MM:SS)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <h3>SILHOUETTE: LAST HOPE MOON</h3>
+        <p>Desarrollado por <strong>Yamil Dylan Luna Quispe</strong> • Unity 6 (URP)</p>
+      </div>
+      <div class="footer-right">
+        <span>© 2026 • Proyecto de Videojuegos 3D — "Supervivencia: Recolecta y escapa"</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL LIGHTBOX -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightboxClose" class="lightbox-close" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
