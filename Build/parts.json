@@ -1,9 +1,8 @@
 [
-    "Build/web-silhouette.data.part1",
-    "Build/web-silhouette.data.part2",
-    "Build/web-silhouette.data.part3",
-    "Build/web-silhouette.data.part4",
-    "Build/web-silhouette.data.part5",
-    "Build/web-silhouette.data.part6",
-    "Build/web-silhouette.data.part7"
+    "Build/partes/web-silhouette.data.part000",
+    "Build/partes/web-silhouette.data.part001",
+    "Build/partes/web-silhouette.data.part002",
+    "Build/partes/web-silhouette.data.part003",
+    "Build/partes/web-silhouette.data.part004",
+    "Build/partes/web-silhouette.data.part005"
 ]

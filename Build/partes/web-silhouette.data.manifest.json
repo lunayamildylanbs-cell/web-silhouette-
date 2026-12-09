@@ -1,0 +1,13 @@
+{
+    "tamanoTotalBytes":  313840110,
+    "partes":  [
+                   "web-silhouette.data.part000",
+                   "web-silhouette.data.part001",
+                   "web-silhouette.data.part002",
+                   "web-silhouette.data.part003",
+                   "web-silhouette.data.part004",
+                   "web-silhouette.data.part005"
+               ],
+    "totalPartes":  6,
+    "archivoOriginal":  "web-silhouette.data"
+}

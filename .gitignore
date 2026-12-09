@@ -1,1 +1,4 @@
+# Evitar subir el archivo .data pesado de ~306 MB (se sube dividido en Build/partes)
 Build/web-silhouette.data
+*.log
+.DS_Store

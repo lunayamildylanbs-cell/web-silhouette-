@@ -19,6 +19,7 @@
       height: 100%;
       display: block;
       background: #060a10;
+      outline: none;
     }
     #loading {
       position: fixed;
@@ -61,7 +62,7 @@
     <div id="sub-text">La primera carga puede tardar unos segundos según tu conexión</div>
   </div>
 
-  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <canvas id="unity-canvas" tabindex="0"></canvas>
 
   <script src="Build/web-silhouette.loader.js"></script>
   <script>
@@ -70,6 +71,10 @@
     const barFill = document.querySelector("#bar-fill");
     const loadingText = document.querySelector("#loading-text");
     const subText = document.querySelector("#sub-text");
+
+    canvas.addEventListener("pointerdown", () => {
+      canvas.focus();
+    });
 
     async function iniciarJuego() {
       try {
@@ -111,6 +116,7 @@
 
         URL.revokeObjectURL(dataBlobUrl);
         loadingScreen.style.display = "none";
+        canvas.focus();
       } catch (err) {
         loadingText.textContent = "Error al cargar el juego WebGL";
         subText.textContent = err.message || String(err);
