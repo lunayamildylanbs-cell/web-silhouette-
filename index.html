@@ -1,150 +1,442 @@
 <!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | Silhouette Last Hope Moon</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
-  <body>
-    <div id="unity-container" class="unity-desktop">
-      <div id="unity-fullscreen-container">
-        <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
-        <div id="unity-loading-container">
-          <div id="unity-loading-bar">
-            <div id="unity-logo"></div>
-            <div id="unity-progress-bar-empty">
-              <div id="unity-progress-bar-full"></div>
-            </div>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Silhouette: Last Hope Moon — Videojuego 3D de supervivencia, exploración y combate contrarreloj desarrollado en Unity 6 por Yamil Dylan Luna Quispe." />
+  <title>Silhouette: Last Hope Moon | Sitio Oficial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#inicio" class="logo">SILHOUETTE <span>// LAST HOPE MOON</span></a>
+      <button id="navToggle" class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#jugar">Jugar WebGL</a>
+        <a href="#trailer">Tráiler</a>
+        <a href="#sinopsis">Historia</a>
+        <a href="#reglas">Reglas</a>
+        <a href="#amenazas">Amenazas</a>
+        <a href="#controles">Controles</a>
+        <a href="#descargar">Descargar</a>
+        <a href="#documentacion">GDD y Evolución</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / PORTADA -->
+  <section id="inicio" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="badge">UNITY 6 • URP • SUPERVIVENCIA 3D CONTRARRELOJ</span>
+      <h1>SILHOUETTE:<br><span>LAST HOPE MOON</span></h1>
+      <p class="hero-lead">
+        Un apagón total ha condenado al <strong>Distrito Umbral</strong> a una noche perpetua bajo tormenta eléctrica.
+        Dispones de <strong>5 minutos</strong> para recuperar los tres suministros esenciales, sobrevivir a patrullas
+        autónomas y criaturas hostiles, y alcanzar la zona de evacuación antes de que tu luz se extinga para siempre.
+      </p>
+      <div class="hero-buttons">
+        <a href="#jugar" class="btn btn-primary">▶ Jugar en Navegador (WebGL)</a>
+        <a href="#descargar" class="btn btn-outline">⬇ Descargar para Windows</a>
+        <a href="#documentacion" class="btn btn-outline">📄 GDD y Desarrollo</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>05:00</strong><span>Tiempo límite</span></div>
+        <div class="stat-pill"><strong>3 Objetos</strong><span>Recolección crítica</span></div>
+        <div class="stat-pill"><strong>1.ª / 3.ª</strong><span>Cámara híbrida dinámica</span></div>
+        <div class="stat-pill"><strong>WebGL + PC</strong><span>Multiplataforma</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPRODUCTOR WEBGL -->
+  <section id="jugar" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">EXPERIENCIA INTERACTIVA</span>
+        <h2>JUGAR EN LÍNEA <span>(WEBGL)</span></h2>
+        <p>Inicia la misión directamente desde tu navegador. Recomendamos activar pantalla completa para una inmersión total.</p>
+      </div>
+
+      <div class="webgl-wrapper" id="webglContainer">
+        <div class="webgl-cover" id="webglCover">
+          <span class="badge">LISTO PARA DESPLIEGUE EN NAVEGADOR</span>
+          <h3>Entra al Distrito Umbral</h3>
+          <button id="btnLaunchWebGL" class="btn btn-primary btn-lg">▶ INICIAR SILHOUETTE (WEBGL)</button>
+          <p class="webgl-note">
+            Consejo: haz clic dentro de la pantalla para capturar el puntero, usa la <strong>Rueda del Ratón</strong> para cambiar de vista y pulsa <strong>P</strong> o <strong>Esc</strong> para pausar.
+          </p>
+        </div>
+
+        <iframe
+          id="webglFrame"
+          data-src="game.html"
+          title="Silhouette: Last Hope Moon - Versión WebGL"
+          allow="fullscreen; autoplay; pointer-lock"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="webgl-toolbar">
+        <span class="status-dot" id="webglStatus">Estado: Esperando inicio del jugador</span>
+        <div class="toolbar-actions">
+          <button id="btnReloadWebGL" class="btn btn-small" disabled>↻ Reiniciar</button>
+          <button id="btnFullscreen" class="btn btn-small btn-primary" disabled>⛶ Pantalla Completa</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRÁILER OFICIAL -->
+  <section id="trailer" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">AVANCE CINEMÁTICO</span>
+        <h2>TRÁILER <span>OFICIAL</span></h2>
+        <p>Descubre la lluvia incesante, los relámpagos, el sigilo bajo la luna llena y el combate en las avenidas en ruinas.</p>
+      </div>
+
+      <div class="video-box">
+        <video controls poster="assets/MenuCarga.jpg">
+          <source src="assets/trailer.mp4" type="video/mp4" />
+          Tu navegador no soporta la reproducción de video HTML5.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- SINOPSIS Y AMBIENTACIÓN -->
+  <section id="sinopsis" class="section">
+    <div class="container split-layout">
+      <div class="split-text">
+        <span class="eyebrow">SUPERVIVENCIA: RECOLECTA Y ESCAPA</span>
+        <h2>SOBREVIVE AL <span>DISTRITO UMBRAL</span></h2>
+        <p>
+          Rodeado por un océano sombrío y azotado por una tormenta eléctrica que nunca cesa, el <strong>Distrito Umbral</strong>
+          es un laberinto de ladrillo envejecido, farolas parpadeantes y estructuras industriales abandonadas.
+        </p>
+        <p>
+          En la piel de <strong>Silhouette</strong>, deberás administrar cuidadosamente tu estamina, tu salud y la batería de tu
+          linterna mientras alternas al instante entre una cámara táctica en tercera persona y la precisión en primera persona
+          de tu rifle láser.
+        </p>
+        <ul class="feature-bullets">
+          <li><strong>Clima dinámico interactivo:</strong> lluvia con salpicaduras en el pavimento, relámpagos que iluminan la avenida y truenos con retardo realista.</li>
+          <li><strong>Iluminación estratégica:</strong> farolas con parpadeo irregular y un sistema de linterna cuyo desgaste puede definir tu destino.</li>
+          <li><strong>Arsenal energético:</strong> disparo láser rápido por <em>Raycast</em> y Súper Cañón en área tipo reflector para despejar emboscadas.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="assets/MenuCarga.jpg" alt="Ambientación nocturna y amenazas del Distrito Umbral" class="showcase-img zoomable" />
+        <span class="img-caption">Distrito Umbral bajo tormenta eléctrica y luna llena (Unity 6 URP)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMINISTROS Y REGLAS DE VICTORIA / DERROTA -->
+  <section id="reglas" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">OBJETIVO DE LA MISIÓN</span>
+        <h2>SUMINISTROS Y <span>REGLAS DE JUEGO</span></h2>
+        <p>Cada segundo cuenta. Conoce los objetos que debes recuperar y las condiciones exactas que determinan tu escape.</p>
+      </div>
+
+      <div class="split-layout reverse">
+        <div class="split-media">
+          <img src="assets/Victoria.jpg" alt="Estado de misión completada en Silhouette: Last Hope Moon" class="showcase-img zoomable" />
+          <span class="img-caption">Extracción completada — Torre de Control activada</span>
+        </div>
+
+        <div class="rules-stack">
+          <div class="rule-card rule-items">
+            <h3>Los 3 Suministros Obligatorios</h3>
+            <p>
+              Explora los sectores del mapa, recoge tu <strong>Linterna</strong> para abrirte paso en la oscuridad y reúne
+              los tres componentes críticos: <strong>Batería</strong>, <strong>Tarjeta de Acceso</strong> y
+              <strong>Radio de Comunicaciones</strong>.
+            </p>
+          </div>
+
+          <div class="rule-card rule-win">
+            <h3>✓ Condición de Victoria</h3>
+            <p>
+              Recolecta los <strong>3/3 suministros obligatorios</strong> y alcanza físicamente la <strong>Zona de Salida / Torre de Control</strong>
+              (Punto de Evacuación) antes de que el reloj regresivo llegue a <code>00:00</code>.
+            </p>
+          </div>
+
+          <div class="rule-card rule-lose">
+            <h3>✕ Condiciones de Derrota</h3>
+            <ul>
+              <li>Tu barra de <strong>Salud</strong> llega a <strong>0%</strong> tras recibir ataques enemigos.</li>
+              <li>La <strong>batería de tu linterna</strong> se agota por completo dejándote en tinieblas.</li>
+              <li>El <strong>temporizador de 5 minutos</strong> llega a <code>00:00</code> antes de evacuar.</li>
+            </ul>
           </div>
         </div>
       </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Silhouette Last Hope Moon</div>
+    </div>
+  </section>
+
+  <!-- AMENAZAS E INTELIGENCIA ARTIFICIAL -->
+  <section id="amenazas" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">SISTEMAS HOSTILES • NAVMESH AI</span>
+        <h2>AMENAZAS EN LA <span>OSCURIDAD</span></h2>
+        <p>Las calles del Distrito Umbral no están vacías. Los enemigos patrullan, detectan tu presencia y persiguen sin descanso.</p>
+      </div>
+
+      <div class="feature-banner">
+        <img src="assets/Derrota.jpg" alt="Escenario de derrota con vigilancia hostil en el Distrito Umbral" class="zoomable" />
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <span class="card-tag">PATRULLA TERRESTRE</span>
+          <h3>Robots de Seguridad</h3>
+          <p>
+            Unidades blindadas controladas mediante <strong>NavMeshAgent</strong> que vigilan las avenidas principales.
+            Al detectarte en su rango de visión, inician persecución directa y aplican ataques cuerpo a cuerpo con cadencia controlada.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag tag-red">VIGILANCIA AÉREA</span>
+          <h3>Drones de Reconocimiento</h3>
+          <p>
+            Centinelas esféricos equipados con focos de rastreo. Cuando su cono de luz se torna <strong>rojo carmesí</strong>,
+            tu posición queda expuesta en plena tormenta, convirtiéndote en blanco inmediato.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag tag-amber">PELIGRO BIOLUMINISCENTE</span>
+          <h3>Criaturas Hostiles y Trampas</h3>
+          <p>
+            Depredadores veloces con marcas luminosas que acechan en los callejones junto a obstáculos industriales activos
+            como turbinas gigantes, brazos mecánicos y torretas de defensa.
+          </p>
+        </article>
       </div>
     </div>
-    <script>
-      let canvas = document.querySelector("#unity-canvas");
-      let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
+  </section>
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
+  <!-- CONTROLES -->
+  <section id="controles" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">MANUAL DE OPERACIÓN</span>
+        <h2>CONTROLES <span>DEL JUEGO</span></h2>
+        <p>Sistema de entrada moderno basado en Unity Input System para teclado y ratón.</p>
+      </div>
 
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/web-silhouette.loader.js";
-      var config = {
-        arguments: [],
-        dataUrl: buildUrl + "/web-silhouette.data",
-        frameworkUrl: buildUrl + "/web-silhouette.framework.js",
-        codeUrl: buildUrl + "/web-silhouette.wasm",
-        streamingAssetsUrl: "StreamingAssets",
+      <div class="controls-grid">
+        <div class="control-item"><kbd>W A S D</kbd><span>Desplazamiento del personaje</span></div>
+        <div class="control-item"><kbd>Shift Izq</kbd><span>Correr / Sprint (consume estamina)</span></div>
+        <div class="control-item"><kbd>Espacio</kbd><span>Saltar obstáculos</span></div>
+        <div class="control-item"><kbd>Mouse</kbd><span>Orientar cámara y apuntar (+)</span></div>
+        <div class="control-item"><kbd>Scroll</kbd><span>Alternar dinámicamente 1.ª / 3.ª persona</span></div>
+        <div class="control-item"><kbd>Clic Izq</kbd><span>Disparo láser a distancia (Raycast)</span></div>
+        <div class="control-item"><kbd>Clic Der</kbd><span>Súper Cañón en área (enfriamiento)</span></div>
+        <div class="control-item"><kbd>E</kbd><span>Interactuar / Recoger linterna y suministros</span></div>
+        <div class="control-item"><kbd>F</kbd><span>Encender o apagar la linterna</span></div>
+        <div class="control-item"><kbd>G</kbd><span>Soltar la linterna equipada</span></div>
+        <div class="control-item"><kbd>Q</kbd><span>Guardar o sacar la tarjeta de acceso</span></div>
+        <div class="control-item"><kbd>P / Esc</kbd><span>Pausar partida y ajustar volumen/cámara</span></div>
+        <div class="control-item"><kbd>R</kbd><span>Reiniciar partida en Victoria o Derrota</span></div>
+      </div>
+    </div>
+  </section>
 
-        // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
-        // you can pass fullscreenElementID: "my-unity-fullscreen-container-id", in this configuration field to
-        // explicitly point to the element tree root that is displayed in fullscreen mode.
-        fullscreenElementID: "unity-fullscreen-container",
+  <!-- DESCARGA DEL EJECUTABLE -->
+  <section id="descargar" class="section">
+    <div class="container">
+      <div class="download-card">
+        <div class="download-info">
+          <span class="badge badge-amber">BUILD NATIVA WINDOWS • MÁXIMA FLUIDEZ</span>
+          <h2>DESCARGAR PARA <span>PC WINDOWS</span></h2>
+          <p>
+            Juega la compilación nativa de <strong>Unity 6 (URP)</strong> con iluminación completa en tiempo real,
+            audio envolvente y control directo del ratón sin restricciones de navegador.
+          </p>
+          <ul class="specs-list">
+            <li><strong>Paquete:</strong> <code>SilhouetteLastHopeMoon_Win64.zip</code></li>
+            <li><strong>Sistema Operativo:</strong> Windows 10 / 11 (64 bits)</li>
+            <li><strong>Instrucciones:</strong> Descomprime la carpeta completa y ejecuta <code>SilhouetteLastHopeMoon.exe</code></li>
+          </ul>
+        </div>
+        <div class="download-action">
+          <a
+            href="https://github.com/lunayamildylanbs-cell/web-silhouette-/releases/download/v1.0/Silhouette_Last_Hope_Moon.zip"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-amber btn-lg"
+            id="btnDownloadExe">
+            ⬇ DESCARGAR EJECUTABLE (.ZIP)
+          </a>
+          <small>Gratis • Versión 1.0 • PC Windows 64-bit</small>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        companyName: "ydLuna",
-        productName: "Silhouette Last Hope Moon",
-        productVersion: "0.1.0",
-        showBanner: unityShowBanner,
-        // errorHandler: function(err, url, line) {
-        //    alert("error " + err + " occurred at line " + line);
-        //    // Return 'true' if you handled this error and don't want Unity
-        //    // to process it further, 'false' otherwise.
-        //    return true;
-        // },
-      };
+  <!-- DOCUMENTACIÓN, GDD (PDF) Y EVOLUCIÓN EN GOOGLE DRIVE -->
+  <section id="documentacion" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">INGENIERÍA Y DISEÑO DE VIDEOJUEGOS</span>
+        <h2>DOCUMENTACIÓN Y <span>EVOLUCIÓN DEL DESARROLLO</span></h2>
+        <p>Consulta el Game Design Document oficial en formato PDF y explora la bitácora completa de producción en Google Drive.</p>
+      </div>
 
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
+      <div class="docs-grid">
+        <article class="doc-card doc-gdd">
+          <div class="doc-header">
+            <span class="badge">DOCUMENTO DE DISEÑO • FORMATO PDF</span>
+            <h3>Game Design Document (GDD)</h3>
+          </div>
+          <p>
+            Especificación técnica y creativa completa de <strong>Silhouette: Last Hope Moon</strong>: bucle principal de
+            supervivencia, diseño espacial del Distrito Umbral, balance de daño/estamina, comportamiento de IA y arquitectura de sistemas.
+          </p>
+          <ul class="doc-list">
+            <li><strong>Contenido:</strong> Concepto, narrativa, mecánicas, HUD, enemigos y flujo de misión.</li>
+            <li><strong>Archivo:</strong> <code>GDD_Silhouette_Last_Hope_Moon.pdf</code></li>
+          </ul>
+          <div class="doc-actions">
+            <a
+              id="btnOpenGdd"
+              href="assets/GDD_Silhouette_Last_Hope_Moon.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary">
+              📄 ABRIR GDD (PDF)
+            </a>
+            <button type="button" id="btnPreviewGdd" class="btn btn-outline">
+              👁 Vista Previa Aquí
+            </button>
+          </div>
+        </article>
 
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
+        <article class="doc-card doc-drive">
+          <div class="doc-header">
+            <span class="badge badge-green">REPOSITORIO DE PRODUCCIÓN • GOOGLE DRIVE</span>
+            <h3>Proceso de Evolución y Desarrollo</h3>
+          </div>
+          <p>
+            Accede al archivo histórico del proyecto en <strong>Google Drive</strong> con evidencias paso a paso: prototipos
+            iniciales, capturas comparativas, pruebas de iluminación URP, ajustes de física, iteraciones de enemigos y versiones previas.
+          </p>
+          <ul class="doc-list">
+            <li><strong>Incluye:</strong> Bitácora por hitos, capturas de progreso, diagramas y builds de prueba.</li>
+            <li><strong>Acceso:</strong> Carpeta pública en Google Drive (solo lectura).</li>
+          </ul>
+          <div class="doc-actions">
+            <!-- PEGA AQUÍ EL ENLACE COMPARTIDO DE TU CARPETA DE GOOGLE DRIVE -->
+            <a
+              id="btnOpenDrive"
+              href="https://drive.google.com/drive/folders/REEMPLAZA_CON_TU_ID_DE_CARPETA"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-green">
+              📁 VER EVOLUCIÓN EN GOOGLE DRIVE
+            </a>
+          </div>
+        </article>
+      </div>
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
+      <div class="evolution-timeline">
+        <div class="timeline-step">
+          <span class="step-num">FASE 01</span>
+          <h4>Prototipo &amp; Nivel Base</h4>
+          <p>Bloqueo urbano del Distrito Umbral, controlador en 1.ª/3.ª persona y físicas de movimiento.</p>
+        </div>
+        <div class="timeline-step">
+          <span class="step-num">FASE 02</span>
+          <h4>Combate &amp; IA NavMesh</h4>
+          <p>Implementación de disparo láser, Súper Cañón, patrullas terrestres, drones y criaturas hostiles.</p>
+        </div>
+        <div class="timeline-step">
+          <span class="step-num">FASE 03</span>
+          <h4>Atmósfera URP &amp; HUD</h4>
+          <p>Tormenta eléctrica dinámica, parpadeo de farolas, desgaste de linterna y menús minimalistas.</p>
+        </div>
+        <div class="timeline-step">
+          <span class="step-num">FASE 04</span>
+          <h4>Optimización WebGL &amp; PC</h4>
+          <p>Compilación multiplataforma, empaquetado fragmentado para navegador y publicación oficial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
+  <!-- GALERÍA Y FICHA TÉCNICA -->
+  <section id="galeria" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">DETRÁS DEL PROYECTO</span>
+        <h2>GALERÍA Y <span>FICHA TÉCNICA</span></h2>
+        <p>Haz clic en cualquier imagen para ampliarla.</p>
+      </div>
 
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
+      <div class="gallery-grid">
+        <img src="assets/MenuInicio.jpg" alt="Menú de Inicio — Silhouette: Last Hope Moon" class="zoomable" />
+        <img src="assets/MenuCarga.jpg" alt="Pantalla de Carga — Distrito Umbral" class="zoomable" />
+        <img src="assets/Victoria.jpg" alt="Pantalla de Victoria — Misión completada" class="zoomable" />
+        <img src="assets/Derrota.jpg" alt="Pantalla de Derrota — Misión fallida" class="zoomable" />
+      </div>
 
+      <div class="tech-strip">
+        <div><strong>Motor Gráfico</strong><span>Unity 6 (URP)</span></div>
+        <div><strong>Control &amp; Física</strong><span>CharacterController + Input System + Raycast</span></div>
+        <div><strong>Inteligencia Artificial</strong><span>NavMeshAgent (Patrulla, Detección y Persecución)</span></div>
+        <div><strong>Interfaz (HUD)</strong><span>Canvas en tiempo real (Salud, Estamina, Batería, 0/3, MM:SS)</span></div>
+      </div>
+    </div>
+  </section>
 
-      } else {
-        // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
-        fullscreenContainer.style.width = "960px";
-        fullscreenContainer.style.height = "600px";
-      }
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <h3>SILHOUETTE: LAST HOPE MOON</h3>
+        <p>Desarrollado por <strong>Yamil Dylan Luna Quispe</strong> • Unity 6 (URP)</p>
+      </div>
+      <div class="footer-right">
+        <span>© 2026 • Proyecto de Videojuegos 3D — "Supervivencia: Recolecta y escapa"</span>
+      </div>
+    </div>
+  </footer>
 
+  <!-- MODAL LIGHTBOX PARA IMÁGENES -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightboxClose" class="lightbox-close" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption"></p>
+  </div>
 
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        const loadingContainer = document.querySelector("#unity-loading-container");
-        const progressBarFull = document.querySelector("#unity-progress-bar-full");
+  <!-- MODAL VISOR PARA GDD (PDF) -->
+  <div id="pdfModal" class="pdf-modal" aria-hidden="true">
+    <div class="pdf-modal-box">
+      <div class="pdf-modal-bar">
+        <span>Game Design Document (GDD) — Silhouette: Last Hope Moon</span>
+        <div class="pdf-modal-actions">
+          <a id="pdfModalExternal" href="assets/GDD_Silhouette_Last_Hope_Moon.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-primary">↗ Abrir en pestaña</a>
+          <button type="button" id="pdfModalClose" class="btn btn-small">✕ Cerrar</button>
+        </div>
+      </div>
+      <iframe id="pdfFrame" title="Vista previa del Game Design Document"></iframe>
+    </div>
+  </div>
 
-        createUnityInstance(canvas, config, (progress) => {
-          if (progress < 1) {
-            loadingContainer.style.display = "block";
-            progressBarFull.style.width = 100 * progress + "%";
-          } else {
-            loadingContainer.style.display = "none";
-          }
-        }).then((unityInstance) => {
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-
-      document.body.appendChild(script);
-
-    </script>
-  </body>
+  <script src="script.js"></script>
+</body>
 </html>
